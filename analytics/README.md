@@ -11,6 +11,7 @@ The source file is `../ml-service/Crop_recommendation.csv`. It contains soil and
 ## What is included
 
 - `python/analyze_dataset.py`: data-quality checks, cleaning, exploratory summaries and CSV exports using Pandas/NumPy.
+- `python/load_to_postgres.py`: repeatable ETL script that cleans the source dataset and loads a tagged snapshot into PostgreSQL.
 - `sql/schema.sql`: PostgreSQL table for loading the source dataset.
 - `sql/analysis_queries.sql`: reusable SQL queries for dataset profiling, crop-label distribution and feature summaries.
 - `powerbi/POWER_BI_DASHBOARD.md`: Power BI data model, suggested visuals and DAX measures. The guide can also inform a Tableau workbook.
@@ -35,6 +36,25 @@ python analytics/python/analyze_dataset.py \
 ```
 
 The script writes the cleaned dataset, crop-level summary, data-quality report and numeric correlation matrix into `analytics/outputs/`.
+
+
+## Load the cleaned dataset into PostgreSQL
+
+After installing the analytics requirements and running `analytics/sql/schema.sql` once, set a database connection string and execute:
+
+```bash
+export DATABASE_URL="postgresql+psycopg://USER:PASSWORD@localhost:5432/kisaansaathi_analytics"
+python analytics/python/load_to_postgres.py
+```
+
+Optional source override:
+
+```bash
+export CROP_DATASET_PATH="/absolute/path/to/Crop_recommendation.csv"
+python analytics/python/load_to_postgres.py
+```
+
+The ETL script extracts the CSV, applies the same required-field / duplicate / basic-range cleaning rules, maps the source columns to the PostgreSQL schema, and loads the rows in a transaction. It replaces only rows tagged with the same `dataset_source`, so rerunning the script refreshes this dataset snapshot rather than duplicating it. It does not modify MongoDB or ingest live application events.
 
 ## Run the SQL analysis (PostgreSQL)
 
