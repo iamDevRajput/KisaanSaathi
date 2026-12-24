@@ -437,7 +437,7 @@ The ML service has no `.env` — it runs entirely on `127.0.0.1:5003` (internal 
 
 ## 📸 Screenshots
 
-> _Screenshots coming soon. Run the project locally to explore the full UI._
+![KisaanSaathi Platform](docs/screenshot.png)
 
 | Page | Description |
 |---|---|
@@ -449,7 +449,19 @@ The ML service has no `.env` — it runs entirely on `127.0.0.1:5003` (internal 
 
 ---
 
-## 🗺️ Roadmap
+## 🧪 Testing & Limitations
+
+### Verification
+- **API & Role Flows**: Manually verified signup/signin, Google OAuth, Farmer/Expert/Admin role routes, booking creation, and Flask `/predict` crop recommendation locally and against the live deployment ([kisaan-saathi-one.vercel.app](https://kisaan-saathi-one.vercel.app)).
+- **Automated Tests**: No automated Jest or Pytest suite is currently included in this repository (tracked for future addition).
+
+### Known Limitations
+- **Internal ML Microservice**: The Python Flask Random Forest microservice runs independently (`127.0.0.1:5003` locally) and must be deployed separately with `FLASK_URL` configured for live ML crop predictions.
+- **Third-Party Keys**: Conversational advisory and email notifications require valid `GEMINI_API_KEY` and SMTP credentials in environment variables.
+
+---
+
+## 🗺️ Roadmap (Planned)
 
 - [ ] JWT-based stateless authentication
 - [ ] Push notifications (Web Push API)
