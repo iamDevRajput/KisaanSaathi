@@ -31,6 +31,7 @@
 - [Architecture](#-architecture)
 - [Features](#-features)
 - [Tech Stack](#-tech-stack)
+- [Analytics Extension](#-analytics-extension)
 - [Folder Structure](#-folder-structure)
 - [Getting Started](#-getting-started)
 - [Environment Variables](#-environment-variables)
@@ -189,6 +190,20 @@ graph TB
 | Technology | Purpose |
 |---|---|
 | MongoDB | Primary database (Users, Experts, Bookings, Schemes) |
+
+---
+
+## 📊 Analytics Extension
+
+KisaanSaathi includes an optional analytics extension for exploring the crop recommendation training dataset. It adds a reproducible Python/Pandas analysis workflow, a PostgreSQL analytics schema, reusable SQL queries, and a Power BI dashboard specification.
+
+- **Python analytics:** data-quality checks, duplicate/missing-value handling, crop-wise summaries, and a numeric correlation matrix.
+- **SQL analytics:** dataset KPIs, crop-label distribution, crop-wise soil/climate profiles, ranking, and range analysis.
+- **Power BI / Tableau:** documented data model, suggested report pages, visuals, and DAX measures.
+
+See the [Analytics Module Guide](analytics/README.md) for setup and usage.
+
+> **Data scope:** These analytics describe the repository's labelled crop recommendation training dataset. They are not live farmer activity, actual farm outcomes, or production business KPIs. The Power BI guide is a build specification; a `.pbix` / Tableau workbook is not included.
 
 ---
 
